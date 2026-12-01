@@ -17,11 +17,9 @@ ENTRY = (
 
 def _entry_path():
     """Return the path of entry.txt next to this file, if it exists."""
-    here = os.path.dirname(os.path.abspath(__file__))
+    here = os.path.dirname(os.path.realpath(__file__))
     candidate = os.path.join(here, "entry.txt")
-    if os.path.isfile(candidate):
-        return candidate
-    return None
+    return candidate if os.path.isfile(candidate) else None
 
 
 def load_entry():
